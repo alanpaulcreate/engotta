@@ -178,7 +178,14 @@ def format_bus_details(schedule_id: int) -> str:
 @app.route("/ping", methods=["GET"])
 def ping():
     """Health check endpoint for keeping the bot awake."""
-    return Response("OK", status=200)
+    html = (
+        "<!DOCTYPE html>"
+        "<html><head><title>Engotta</title></head>"
+        "<body>Engotta Odununde"
+        "<script>setTimeout(function() { window.close(); }, 10000);</script>"
+        "</body></html>"
+    )
+    return Response(html, status=200, mimetype="text/html")
 
 @app.route("/download-db", methods=["GET"])
 def download_db():
