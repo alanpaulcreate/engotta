@@ -1,7 +1,7 @@
 import os
 import json
 import datetime
-from flask import Flask, request, Response, send_file
+from flask import Flask, request, Response
 from twilio.twiml.messaging_response import MessagingResponse
 
 from src.db import (
@@ -181,22 +181,11 @@ def ping():
     html = (
         "<!DOCTYPE html>"
         "<html><head><title>Engotta</title></head>"
-        "<body>Engotta Odununde"
-        "<script>setTimeout(function() { window.close(); }, 10000);</script>"
+        "<body><b> Engotta Odununde </b>"
+        "<script>setTimeout(function() { window.close(); }, 3000);</script>"
         "</body></html>"
     )
     return Response(html, status=200, mimetype="text/html")
-
-@app.route("/download-db", methods=["GET"])
-def download_db():
-    """Temporary endpoint to download the live SQLite database."""
-    import os
-    from pathlib import Path
-    # Resolve path relative to the project root (where bot is started from)
-    db_path = Path(os.getcwd()) / os.getenv("DATABASE_PATH", "data/database.db")
-    if db_path.exists():
-        return send_file(str(db_path), as_attachment=True, download_name="database.db")
-    return f"Database not found at: {db_path}", 404
 
 @app.route("/whatsapp", methods=["POST"])
 def whatsapp_webhook():

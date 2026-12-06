@@ -656,12 +656,12 @@ async def reach_cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
 SEARCH_BUS_ENTER_NAME = 10
 
 async def search_bus_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    """Triggered by 'Search Bus by Name' button. Prompts user to type a bus name."""
+    """Triggered by 'Search Bus' button. Prompts user to type a bus name."""
     query = update.callback_query
     await query.answer()
     keyboard = [[InlineKeyboardButton("Cancel", callback_data="search_bus_cancel", api_kwargs={"style": "primary"})]]
     await query.edit_message_text(
-        text="🔍 *Search Bus by Name*\n\nType the bus name (or part of it):\n\n_I'll show all upcoming trips for today._",
+        text="🔍 *Search Bus*\n\nType the bus name (or part of it):\n\n_I'll show all upcoming trips for today._",
         reply_markup=InlineKeyboardMarkup(keyboard),
         parse_mode="Markdown"
     )
