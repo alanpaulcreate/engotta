@@ -182,7 +182,7 @@ def ping():
         "<!DOCTYPE html>"
         "<html><head><title>Engotta</title></head>"
         "<body><b> Engotta Odununde </b>"
-        "<script>setTimeout(function() { window.close(); }, 3000);</script>"
+        "<script>setTimeout(function() { window.close(); }, 1000);</script>"
         "</body></html>"
     )
     return Response(html, status=200, mimetype="text/html")
