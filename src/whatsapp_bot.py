@@ -181,7 +181,8 @@ def ping():
     html = (
         "<!DOCTYPE html>"
         "<html><head><title>Engotta</title></head>"
-        "<body><b> Engotta Odununde </b>"
+        "<body style='display:flex;justify-content:center;align-items:center;height:100vh;margin:0;'>"
+        "<b>Engotta Odununde</b>"
         "<script>setTimeout(function() { window.close(); }, 1000);</script>"
         "</body></html>"
     )
